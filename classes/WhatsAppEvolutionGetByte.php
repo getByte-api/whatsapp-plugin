@@ -39,7 +39,7 @@ class WhatsAppEvolutionGetByte
             }
         }
 
-        $statusCode = $responseState ? $responseState?->instance?->state : 'disconnected';
+        $statusCode = $responseState->instance->state ?? 'disconnected';
         $status->setStatus($statusCode);
 
         return $status;
@@ -58,7 +58,7 @@ class WhatsAppEvolutionGetByte
         }
 
         $responseState = json_decode($response->getBody()->getContents());
-        $statusCode = $responseState ? $responseState?->instance?->state : 'disconnected';
+        $statusCode = $responseState->instance->state ?? 'disconnected';
         $status->setStatus($statusCode);
 
         return $status;
